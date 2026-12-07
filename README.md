@@ -1,10 +1,11 @@
 # Shopify AI Toolkit Skill for OpenClaw
 
-This community skill helps Shopify developers using OpenClaw search developer docs and validate code. It bundles older, separate skills for surfaces such as GraphQL, Liquid, Hydrogen, and Shopify Functions.
+Community OpenClaw skill and scripts for searching Shopify developer docs and validating code locally.
+
+- **Who it's for:** Developers keeping an existing community-skill workflow or using the bundled scripts. For new OpenClaw setups, use Shopify's [official plugin](https://shopify.dev/docs/api/ai-toolkit#install-with-a-plugin-recommended) (`openclaw plugins install npm:@shopify/ai-toolkit`); for Codex or MCP clients, use [Dev MCP](https://shopify.dev/docs/api/ai-toolkit#install-with-the-dev-mcp-server) (`@shopify/dev-mcp`).
+- **Requirements:** Git, Node.js 18+ (tested on 22), and internet access for cloning and docs search. GraphQL search and validation need no Shopify account, Shopify CLI, or `npm install`.
 
 ## Quickstart
-
-Use Git and Node.js (tested on Node.js 22). Cloning and docs search need internet access. This example needs no Shopify account, Shopify CLI, or npm install.
 
 ```bash
 git clone https://github.com/2xgrowthagency/shopify-ai-toolkit-skill.git
@@ -13,20 +14,19 @@ node scripts/search_docs.mjs 'Admin GraphQL shop name'
 node scripts/validate.mjs --code 'query { shop { name } }'
 ```
 
-Search sends the search terms to Shopify's docs service. The validator checks the query against the bundled `2026-04` Admin API schema. It doesn't run the query against a store.
+`search_docs.mjs` queries `shopify.dev`; `validate.mjs` checks against the bundled `2026-04` Admin schema offline.
 
-On a case-insensitive filesystem, such as a default macOS volume, Git can warn about `SKILL.md` and `skill.md` and check out only one of them. The files are identical and neither is used by the commands above. Use a case-sensitive checkout if you need both filenames.
+To load this in OpenClaw, put the checkout at `skills/shopify-ai-toolkit` in your [agent workspace](https://docs.openclaw.ai/tools/skills#loading-order) (sub-skills in [SKILL.md](SKILL.md)). On case-insensitive filesystems (default macOS), Git may warn that `SKILL.md` and `skill.md` collide and check out only one; they are identical and unused by the scripts above.
 
-## Which setup to use
+## Good at / Not good at
 
-Use this checkout for the bundled scripts or an existing community-skill workflow. To load it in OpenClaw, put the checkout in `skills/shopify-ai-toolkit` under your [agent's workspace](https://docs.openclaw.ai/tools/skills#loading-order). The root [skill guide](SKILL.md) points to the per-surface instructions. Bundled schemas can lag behind the live docs, and Liquid validation needs npm dependencies.
+**Good at**
+- Live docs search and offline GraphQL validation (`2026-04` Admin, Storefront, Customer, Partner, Payments Apps, and Functions schemas) with no usage telemetry.
+- Running the older per-surface OpenClaw sub-skill layout.
 
-For new setups, use Shopify's [official OpenClaw plugin](https://shopify.dev/docs/api/ai-toolkit#install-with-a-plugin-recommended). Shopify now maintains a [single `shopify` skill](https://shopify.dev/changelog/posts/ai-toolkit-skills-have-been-consolidated). The official toolkit sends [usage data by default and supports opting out](https://shopify.dev/docs/api/ai-toolkit#telemetry-and-opt-out).
+**Not good at**
+- Staying current: bundled schemas lag live docs, and Shopify now ships a [single `shopify` skill](https://shopify.dev/changelog/posts/ai-toolkit-skills-have-been-consolidated) in its official plugin (sends [usage data by default, with opt-out](https://shopify.dev/docs/api/ai-toolkit#telemetry-and-opt-out)).
+- Zero-dependency Liquid or Hydrogen checks: `scripts/liquid_validate.mjs` and `scripts/hydrogen_validate.mjs` need `npm install`.
+- Running queries against a live store.
 
-```bash
-openclaw plugins install npm:@shopify/ai-toolkit
-```
-
-For Codex or the Dev MCP server (`@shopify/dev-mcp`), use [Shopify's current setup instructions](https://shopify.dev/docs/api/ai-toolkit#install-with-the-dev-mcp-server).
-
-Based on [Shopify's AI Toolkit](https://github.com/Shopify/shopify-ai-toolkit). This repository is [MIT licensed](LICENSE). See [Contributing](CONTRIBUTING.md).
+Based on [Shopify's AI Toolkit](https://github.com/Shopify/shopify-ai-toolkit). [MIT licensed](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md).
