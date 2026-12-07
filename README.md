@@ -2,8 +2,8 @@
 
 Community OpenClaw skill and scripts for searching Shopify developer docs and validating code locally.
 
-- **Who it's for:** Developers keeping an existing community-skill workflow or using the bundled scripts. For new OpenClaw setups, use Shopify's [official plugin](https://shopify.dev/docs/api/ai-toolkit#install-with-a-plugin-recommended) (`openclaw plugins install npm:@shopify/ai-toolkit`); for Codex or MCP clients, use [Dev MCP](https://shopify.dev/docs/api/ai-toolkit#install-with-the-dev-mcp-server) (`@shopify/dev-mcp`).
-- **Requirements:** Git, Node.js 18+ (tested on 22), and internet access for cloning and docs search. GraphQL search and validation need no Shopify account, Shopify CLI, or `npm install`.
+- **Who it's for:** Developers keeping an existing community-skill workflow or using the bundled scripts. For new setups, Shopify recommends its [official plugin](https://shopify.dev/docs/api/ai-toolkit#install-with-a-plugin-recommended) (`openclaw plugins install npm:@shopify/ai-toolkit` for OpenClaw; `codex plugin add shopify@openai-curated` for Codex), or the [Dev MCP server](https://shopify.dev/docs/api/ai-toolkit#install-with-the-dev-mcp-server) (`@shopify/dev-mcp`) as an alternative for Codex and other MCP clients.
+- **Requirements:** Git, Node.js 22+, and internet access for cloning and docs search. GraphQL search and validation need no Shopify account, Shopify CLI, or `npm install`.
 
 ## Quickstart
 
