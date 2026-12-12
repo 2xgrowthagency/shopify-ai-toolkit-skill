@@ -12,9 +12,13 @@ COMMAND="$2"
 shift 2
 
 case "$SKILL" in
-  admin|storefront)
+  admin)
     SEARCH_SCRIPT="$SCRIPT_DIR/search_docs.mjs"
     VALIDATE_SCRIPT="$SCRIPT_DIR/validate.mjs"
+    ;;
+  storefront)
+    SEARCH_SCRIPT="$SCRIPT_DIR/storefront_search_docs.mjs"
+    VALIDATE_SCRIPT="$SCRIPT_DIR/storefront_validate.mjs"
     ;;
   liquid)
     SEARCH_SCRIPT="$SCRIPT_DIR/liquid_search_docs.mjs"
