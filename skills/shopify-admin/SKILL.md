@@ -55,7 +55,7 @@ Always wrap GraphQL in triple backticks with `graphql` language tag.
 ## What This Skill Does
 
 - Searches [shopify.dev Admin API docs](https://shopify.dev/docs/api/admin-graphql) for the right operation
-- Validates GraphQL against the live Admin API schema
+- Validates GraphQL offline against the bundled Admin API schema
 - Enforces best practices (field selection limits, proper input types, pagination)
 
 ## Environment Variables
@@ -68,20 +68,23 @@ User asks: "Create a mutation to publish a product"
 
 **Step 1 — Search:**
 ```bash
-node skills/shopify-admin/scripts/search_docs.mjs "productPublish mutation" \
+node skills/shopify-admin/scripts/search_docs.mjs "publishablePublish mutation" \
   --model "${MODEL_NAME:-openai/gpt-5.4}" \
   --client-name openclaw \
   --client-version 1.0
 ```
 
 **Step 2 — Write:**
+Use the product ID for `$id` and a list of objects with a `publicationId` for `$input`.
+
 ```graphql
-mutation ProductPublish($id: ID!, $input: [PublicationInput!]!) {
-  productPublish(id: $id, input: $input) {
-    product {
-      id
-      title
-      publishedAt
+mutation PublishProduct($id: ID!, $input: [PublicationInput!]!) {
+  publishablePublish(id: $id, input: $input) {
+    publishable {
+      ... on Product {
+        id
+        title
+      }
     }
     userErrors {
       field
@@ -94,7 +97,7 @@ mutation ProductPublish($id: ID!, $input: [PublicationInput!]!) {
 **Step 3 — Validate:**
 ```bash
 node skills/shopify-admin/scripts/validate.mjs \
-  --code 'mutation ProductPublish($id: ID!, $input: [PublicationInput!]!) { productPublish(id: $id, input: $input) { product { id title publishedAt } userErrors { field message } } }' \
+  --code 'mutation PublishProduct($id: ID!, $input: [PublicationInput!]!) { publishablePublish(id: $id, input: $input) { publishable { ... on Product { id title } } userErrors { field message } } }' \
   --model "${MODEL_NAME:-openai/gpt-5.4}" \
   --client-name openclaw \
   --client-version 1.0 \
