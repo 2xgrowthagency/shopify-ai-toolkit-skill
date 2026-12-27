@@ -21,10 +21,12 @@ node skills/shopify-functions/scripts/functions_search_docs.mjs "cart checkout v
 ```
 
 ### Step 2 — Write the input query and function
-Use the search results to select the fields your function needs. For example, a cart validator can request the quantity of each cart line.
+Use the search results to select the fields your function needs. For example, a cart validator can request the quantity of each cart line. Then write the function in your chosen language using the output format from the docs.
 
 ### Step 3 — Validate the input query before returning (mandatory)
-Set `--api` to the exact name for your function type and `--code` to your GraphQL input query. The validator checks the query against the bundled schema offline. Test the TypeScript, Rust or other implementation separately.
+Set `--api` to the exact name for your function type and `--code` to your GraphQL input query. See the Function Types table below. For other types, run the validator without `--api` to see the full list in the error message.
+
+The validator checks the query against the bundled schema offline. Test the TypeScript, Rust or other implementation separately.
 
 ```bash
 node skills/shopify-functions/scripts/functions_validate.mjs \
@@ -43,7 +45,8 @@ node skills/shopify-functions/scripts/functions_validate.mjs \
 3. Fix the error
 4. Re-validate (max 3 retries)
 
-### Step 5 — Return code only after validation passes
+### Step 5 — Return the query and function code
+Return both only after the input query passes validation. State whether you tested the implementation separately.
 
 ## Function Types
 

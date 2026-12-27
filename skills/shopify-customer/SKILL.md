@@ -40,4 +40,4 @@ node skills/shopify-customer/scripts/customer_validate.mjs \
   --revision 1
 ```
 
-If validation fails, search for the reported field or type, correct the operation and validate again. Return the operation only after it passes.
+If validation fails, search for the reported field or type, correct the operation and validate again. Retry at most 3 times. If the operation still fails, stop and report the remaining error. Return the operation only after it passes.
