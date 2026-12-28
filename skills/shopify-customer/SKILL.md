@@ -17,16 +17,27 @@ Work with Shopify Customer Accounts — authentication, profiles, and addresses.
 
 ## Workflow
 
-Use the `shopify-admin` skill for GraphQL operations, but first search the docs:
+### Step 1 — Search the Customer Account API docs
+Search for the operation you need. For example, use the `customer` query to read the signed-in customer's profile.
 
 ```bash
-node skills/shopify-admin/scripts/search_docs.mjs "customerAccount mutation" \
+node skills/shopify-customer/scripts/customer_search_docs.mjs "customer query firstName" \
   --model "${MODEL_NAME:-openai/gpt-5.4}" \
   --client-name openclaw \
   --client-version 1.0
 ```
 
-## Environment Variables
+### Step 2 — Write and validate the GraphQL operation
+Use the search results to write your query or mutation. Pass it to `--code` to validate against the bundled Customer Account API schema offline.
 
 ```bash
+node skills/shopify-customer/scripts/customer_validate.mjs \
+  --code 'query CustomerProfile { customer { id firstName } }' \
+  --model "${MODEL_NAME:-openai/gpt-5.4}" \
+  --client-name openclaw \
+  --client-version 1.0 \
+  --artifact-id "$(openssl rand -hex 8)" \
+  --revision 1
 ```
+
+If validation fails, search for the reported field or type, correct the operation and validate again. Retry at most 3 times. If the operation still fails, stop and report the remaining error. Return the operation only after it passes.
